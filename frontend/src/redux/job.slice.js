@@ -7,6 +7,7 @@ const initialState = {
   error:null,
   application:[],
   aiRecommendJobs:[],
+  aiRecommendationsLoading:false,
   hrJobs:[],
   hrJobApplicants:null
 }
@@ -33,6 +34,9 @@ export const jobSlice = createSlice({
     setAiRecommendJobs:(state,action)=>{
       state.aiRecommendJobs=action.payload
     },
+    setAiRecommendationsLoading:(state,action)=>{
+      state.aiRecommendationsLoading=action.payload
+    },
     setHrJobs:(state,action)=>{
       state.hrJobs=action.payload
     },
@@ -43,6 +47,6 @@ export const jobSlice = createSlice({
 })
 
 // Action creators are generated for each case reducer function
-export const { setJob, setLoading, setError,setSingleJob,setApplication,setAiRecommendJobs,setHrJobs,setHrJobApplicants } = jobSlice.actions
+export const { setJob, setLoading, setError,setSingleJob,setApplication,setAiRecommendJobs,setAiRecommendationsLoading,setHrJobs,setHrJobApplicants } = jobSlice.actions
 
 export default jobSlice.reducer

@@ -366,8 +366,8 @@ const currentResume = Array.isArray(resume?.resume) ? resume?.resume?.[0] : resu
                       </>
                     ) : (
                       <>
-                        <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Status:</span>
-                        <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-lg border capitalize ${
+                        {/* <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Status:</span> */}
+                        {/* <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-lg border capitalize ${
                           currentResume.status?.toLowerCase() === "completed" || currentResume.status?.toLowerCase() === "active" || currentResume.status?.toLowerCase() === "screening complete"
                             ? "bg-emerald-50 border-emerald-100 text-emerald-700"
                             : currentResume.status?.toLowerCase() === "pending"
@@ -375,7 +375,7 @@ const currentResume = Array.isArray(resume?.resume) ? resume?.resume?.[0] : resu
                             : "bg-slate-50 border-slate-200 text-slate-650"
                         }`}> 
                           {currentResume.status}
-                        </span>
+                        </span> */}
                       </>
                     )}
                   </div>

@@ -7,7 +7,7 @@ import {
 } from "../api/job.api";
 import {
   setJob, setLoading, setSingleJob, setError,
-  setApplication, setAiRecommendJobs, setHrJobs, setHrJobApplicants
+  setApplication, setAiRecommendJobs, setAiRecommendationsLoading, setHrJobs, setHrJobApplicants
 } from "../../../redux/job.slice";
 
 export const useJobs = () => {
@@ -65,13 +65,13 @@ export const useJobs = () => {
 
   const getAiRecommendedJobs = async () => {
     try {
-      dispatch(setLoading(true));
+      dispatch(setAiRecommendationsLoading(true));
       const res = await getAiRecommendedJobApi();
       dispatch(setAiRecommendJobs(res));
     } catch (error) {
       dispatch(setError(error));
     } finally {
-      dispatch(setLoading(false));
+      dispatch(setAiRecommendationsLoading(false));
     }
   };
 

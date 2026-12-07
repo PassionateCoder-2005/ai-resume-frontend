@@ -44,6 +44,7 @@ const CandidateDash = () => {
   const [resumeUploadPrompt, setResumeUploadPrompt] = useState(false)
   const application=useSelector((state)=>state.job.application)
   const aiRecommned=useSelector((state)=>state.job.aiRecommendJobs)
+  const aiRecommendationsLoading=useSelector((state)=>state.job.aiRecommendationsLoading)
   // Toast notifications state
   const [notifications, setNotifications] = useState([])
   
@@ -582,7 +583,12 @@ const auth=useAuth()
               </div>
 
               {/* AI Recommended Job Cards from backend */}
-              {recommendedJobs.length > 0 ? (
+              {aiRecommendationsLoading ? (
+                <div role="status" aria-live="polite" className="flex flex-col items-center justify-center py-14 text-center gap-3">
+                  <div className="h-9 w-9 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
+                  <p className="text-sm font-semibold text-slate-600">Finding AI-recommended jobs...</p>
+                </div>
+              ) : recommendedJobs.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                   {recommendedJobs.map(job => {
                     const scoreColor =
